@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Saathi</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Saathi</h1>
+  <nav><button data-tab="today" aria-pressed="true">Today</button><button data-tab="jobs" aria-pressed="false">Jobs</button><button data-tab="tracker" aria-pressed="false">Applications</button><button data-tab="linkedin" aria-pressed="false">LinkedIn</button></nav>
+  <label class="quiet">Written by <select id="writer"><option value="local">This Mac, private</option><option value="claude">Claude, better writing</option></select></label><span id="writernote" class="quiet"></span>
+  <p id="status" role="status"></p><button id="refresh">Check for new jobs</button>
+</header>
+<main>
+  <section id="today"><div id="todaylist"></div></section>
+  <section id="linkedin" hidden>
+    <div class="split"><div><div id="tools" class="tools"></div><div id="toolform"></div><h2>Made earlier</h2><div id="made"></div></div>
+    <aside id="lipanel" aria-live="polite"><p class="quiet">Pick a tool, fill it in, and the result appears here. Saathi never opens or posts to LinkedIn.</p></aside></div>
+  </section>
+  <section id="jobs" hidden>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search company or role" aria-label="Search company or role">
+      <select id="where" aria-label="Location"><option value="remote">Remote I may be able to do</option><option value="india">Remote and India offices</option><option value="all">Every location</option></select>
+      <select id="kind" aria-label="Job type"><option value="">All types</option><option value="full-time">Full-time</option><option value="internship">Internship</option><option value="freelance">Freelance or contract</option></select>
+      <select id="level" aria-label="Level"><option value="fit">Hide senior roles</option><option value="junior">Early-career only</option><option value="all">All levels</option></select>
+      <select id="fresh" aria-label="How new"><option value="0">Any date</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+      <label><input id="hidden" type="checkbox"> Show hidden</label>
+    </div>
+    <p id="count" class="quiet"></p><ul id="joblist"></ul><button id="more" hidden>Show more</button>
+  </section>
+  <section id="tracker" hidden>
+    <div class="bar"><button id="add">Add an application</button><a href="/api/export.csv">Download for Excel</a><span id="totals" class="quiet"></span></div>
+    <div class="split"><div class="scroll"><table><thead><tr><th>Job</th><th>Status</th><th>Resume</th><th>Message</th><th>Follow-up</th><th>People</th><th>Interview</th></tr></thead><tbody id="applist"></tbody></table></div>
+    <aside id="panel" aria-live="polite"><p class="quiet">Choose a task to read it here.</p></aside></div>
+  </section>
+</main>
+<dialog id="dialog"></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
