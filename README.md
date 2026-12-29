@@ -2,6 +2,10 @@
 
 A private job-search helper that runs on this Mac. It finds jobs, and you apply yourself.
 
+Job searching repeats the same collecting and tailoring many times. Saathi does the collecting and drafting, and leaves sending to you.
+
+![Today view](docs/screenshot.png)
+
     npm start     # then open http://127.0.0.1:4310
     npm test
 
@@ -23,6 +27,12 @@ To follow another company, add the name from its job board address to `companies
 - **Claude (your choice, in "Written by"):** better writing and a wider search for people. It uses your Claude Code login, counts towards your plan, and sends your resume and the job post to Anthropic. Saathi never switches to it by itself.
 - `data/resume.json` is your master resume. Edit it there. Saathi may reorder and reword it, but refuses new numbers, and tools named in the job post that your resume does not have. Still read every PDF before sending.
 - Contacts come from public pages. "Confirmed" means the name was found on the linked page. Saathi never guesses email addresses.
+
+## Limitations
+- The match score does not read your resume.
+- The fact check compares numbers and tool names, not meaning, so read every draft.
+- LinkedIn jobs are added by hand.
+- No sign-in; it listens only on this computer.
 
 ## Credits
 The `li-*` skills in `.claude/skills` are by Jake Schincariol, MIT licence, copied unchanged. Open Claude Code in this folder to use them directly, for example `/li-post`.
